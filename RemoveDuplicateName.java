@@ -5,7 +5,8 @@ public class RemoveDuplicateName {
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter the String");
         String str = sc.nextLine();
-        String s[] = str.split(" ");
+        str = str.trim();
+        String s[] = str.split("\\s+");
         LinkedHashSet<String> hset = new LinkedHashSet<>();
         for (String name : s) {
             hset.add(name);
