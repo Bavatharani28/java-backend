@@ -87,7 +87,6 @@ public class CollegeStudentRegistry {
     }
 
     public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in);
         List<Box<Integer>> box1 = new ArrayList<>();
         box1.add(new Box<>(9));
         box1.add(new Box<>(10));
