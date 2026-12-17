@@ -11,10 +11,6 @@ class Student {
         this.name = name;
         this.marks = marks;
     }
-
-    public Student() {
-        System.out.println("Please enter the details");
-    }
 }
 
 public class StudentAcademicReportSystem {
@@ -34,7 +30,7 @@ public class StudentAcademicReportSystem {
             System.out.println("2. Sort the students based on marks");
             System.out.println("3. Average marks of all students");
             System.out.println("4. Search for a student by id");
-            System.out.println("5. Exit");
+            System.out.println("5. Display all students name in uppercase");
             int choice = sc.nextInt();
             switch (choice) {
                 case 1:
@@ -50,7 +46,7 @@ public class StudentAcademicReportSystem {
                     studentList.stream()
                             .sorted((s1, s2) -> Integer.compare(s2.marks, s1.marks))
                             .forEach(student -> System.out.println("Name " + student.name + " Marks " + student.marks));
-
+                    break;
                 case 3:
                     System.out.println("Average marks:");
                     double avg = studentList.stream()
@@ -58,7 +54,27 @@ public class StudentAcademicReportSystem {
                             .average()
                             .orElse(0.0);
                     System.out.println(avg);
+                    break;
+                case 4:
+                    System.out.println("Enter the student id to search:");
+                    int searchId = sc.nextInt();
+                    Optional<Student> studentOptional = studentList.stream()
+                            .filter(student -> student.id == searchId)
+                            .findFirst();
+                    if (studentOptional.isPresent()) {
+                        Student student = studentOptional.get();
+                        System.out.println("Student found: Id " + student.id + ", Name " + student.name + ", Marks "
+                                + student.marks);
+                    } else {
+                        System.out.println("Student not found");
+                    }
+                    break;
+                case 5:
+                    System.out.println("Students names in uppercase : ");
+                    studentList.stream().map(student -> student.name.toUpperCase()).forEach(System.out::println);
+                    break;
                 default:
+                    System.out.println("Invalid choice");
                     break;
             }
         }
